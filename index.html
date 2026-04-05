@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseTracker - Track and manage your expenses efficiently</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">
+                <i class="fas fa-wallet"></i>
+                <span>ExpenseTracker</span>
+            </div>
+            <h2 class="welcome-text">Welcome back, <span id="userName">User</span> 👋</h2>
+        </div>
+        <div class="nav-right">
+            <div class="currency-selector">
+                <select id="currency" class="currency-dropdown">
+                    <option value="PKR">PKR (Rs)</option>
+                    <option value="USD">USD ($)</option>
+                </select>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-sun"></i>
+            </button>
+            <div class="user-profile">
+                <i class="fas fa-user-circle"></i>
+                <span id="userEmail">user@email.com</span>
+            </div>
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Mobile Overlay -->
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" data-page="all-time">
+                    <i class="fas fa-clock"></i>
+                    <span>All Time</span>
+                </a>
+                <a href="#" class="menu-item" data-page="savings">
+                    <i class="fas fa-piggy-bank"></i>
+                    <span>Savings</span>
+                </a>
+                <a href="#" class="menu-item" data-page="records">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Records</span>
+                </a>
+                <a href="#" class="menu-item" data-page="about">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About Us</span>
+                </a>
+                <a href="#" class="menu-item" data-page="contact">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+                <a href="#" class="menu-item" data-page="privacy">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Privacy</span>
+                </a>
+            </div>
+            <div class="sidebar-footer">
+                <p>© 2026 ExpenseTracker</p>
+                <p>Professional Edition</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <p class="subtitle">Track and manage your expenses efficiently</p>
+
+            <!-- Stats Cards -->
+            <div class="stats-row" id="statsRow">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>TOTAL EXPENSES</span>
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h2 id="totalExpenses">Rs 0.00</h2>
+                    <div class="stat-footer">
+                        <span class="status-dot"></span>
+                        <span>Updated in real-time</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>THIS MONTH</span>
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <h2 id="thisMonth">Rs 0.00</h2>
+                    <div class="stat-footer">
+                        <span class="status-dot"></span>
+                        <span>Updated in real-time</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>CATEGORIES</span>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h2 id="categoryCount">0</h2>
+                    <div class="stat-footer">
+                        <span class="status-dot"></span>
+                        <span>Updated in real-time</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div id="dashboardContent">
+                <!-- Content Grid -->
+                <div class="content-grid">
+                    <!-- Recent Expenses -->
+                    <div class="expenses-section">
+                        <div class="section-header">
+                            <div class="header-left">
+                                <i class="fas fa-receipt"></i>
+                                <div>
+                                    <h3>Recent Expenses</h3>
+                                    <p>Manage your transactions</p>
+                                </div>
+                            </div>
+                            <button class="add-expense-btn" id="addExpenseBtn">
+                                <i class="fas fa-plus"></i>
+                                Add Expense
+                            </button>
+                        </div>
+
+                        <div class="filters-row">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="searchInput" placeholder="Search expenses...">
+                            </div>
+                            <select id="categoryFilter" class="filter-select">
+                                <option value="all">All Categories</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Food">Food</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <select id="sortFilter" class="filter-select">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="highest">Highest Amount</option>
+                                <option value="lowest">Lowest Amount</option>
+                            </select>
+                        </div>
+
+                        <div class="expenses-table">
+                            <div class="table-header">
+                                <div class="th">TITLE</div>
+                                <div class="th">CATEGORY</div>
+                                <div class="th">AMOUNT</div>
+                                <div class="th">DATE</div>
+                                <div class="th">ACTIONS</div>
+                            </div>
+                            <div class="table-body" id="expensesList">
+                                <div class="empty-state">
+                                    <i class="fas fa-inbox"></i>
+                                    <p>No expenses yet</p>
+                                    <button class="add-first-btn" onclick="document.getElementById('addExpenseBtn').click()">Add your first expense</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart Section -->
+                    <div class="chart-section">
+                        <div class="section-header">
+                            <div class="header-left">
+                                <i class="fas fa-chart-pie"></i>
+                                <div>
+                                    <h3>Expenses by Category</h3>
+                                    <p>Visual breakdown of spending</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="expenseChart"></canvas>
+                            <div class="chart-center-text" id="chartCenterText">
+                                <div class="center-amount">Rs 0</div>
+                                <div class="center-label">Total</div>
+                            </div>
+                        </div>
+                        <div class="chart-legend" id="chartLegend"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Time Content -->
+            <div id="allTimeContent" style="display: none;">
+                <div class="page-content">
+                    <div class="page-header">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h2>All Time Statistics</h2>
+                            <p>Complete overview of your expense history</p>
+                        </div>
+                    </div>
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span>LIFETIME EXPENSES</span>
+                                <i class="fas fa-infinity"></i>
+                            </div>
+                            <h2 id="lifetimeExpenses">Rs 0.00</h2>
+                            <div class="stat-footer">
+                                <span class="status-dot"></span>
+                                <span>Since you started</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span>TOTAL TRANSACTIONS</span>
+                                <i class="fas fa-list"></i>
+                            </div>
+                            <h2 id="totalTransactions">0</h2>
+                            <div class="stat-footer">
+                                <span class="status-dot"></span>
+                                <span>All time</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span>AVERAGE PER MONTH</span>
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h2 id="avgPerMonth">Rs 0.00</h2>
+                            <div class="stat-footer">
+                                <span class="status-dot"></span>
+                                <span>Monthly average</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Savings Content -->
+            <div id="savingsContent" style="display: none;">
+                <div class="page-content">
+                    <div class="page-header">
+                        <i class="fas fa-piggy-bank"></i>
+                        <div>
+                            <h2>Savings Tracker</h2>
+                            <p>Track your savings goals and progress</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Savings feature coming soon! Set goals, track progress, and achieve your financial targets.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Records Content -->
+            <div id="recordsContent" style="display: none;">
+                <div class="page-content">
+                    <div class="page-header">
+                        <i class="fas fa-file-alt"></i>
+                        <div>
+                            <h2>Expense Records</h2>
+                            <p>View and export your complete expense records</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-download"></i>
+                        <p>Export your expense data to CSV, PDF, or Excel format. Coming soon!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Content -->
+            <div id="aboutContent" style="display: none;">
+                <div class="page-content">
+                    <div class="page-header">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <h2>About ExpenseTracker</h2>
+                            <p>Professional expense management solution</p>
+                        </div>
+                    </div>
+                    <div class="about-section">
+                        <h3>About This Application</h3>
+                        <p>ExpenseTracker is a professional expense tracking application designed to help you manage your finances efficiently. Track expenses, analyze spending patterns, and stay on budget with our intuitive interface.</p>
+                        
+                        <h3>Features</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Multi-currency support (PKR & USD)</li>
+                            <li><i class="fas fa-check"></i> Real-time expense tracking</li>
+                            <li><i class="fas fa-check"></i> Visual analytics with charts</li>
+                            <li><i class="fas fa-check"></i> Category-based organization</li>
+                            <li><i class="fas fa-check"></i> Dark & Light themes</li>
+                            <li><i class="fas fa-check"></i> Secure local storage</li>
+                        </ul>
+                        
+                        <h3>Version Information</h3>
+                        <p><strong>Version:</strong> 1.0.0<br>
+                        <strong>Release Date:</strong> April 2026<br>
+                        <strong>Edition:</strong> Professional</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Content -->
+            <div id="contactContent" style="display: none;">
+                <div class="page-content">
+                    <div class="page-header">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h2>Contact Us</h2>
+                            <p>Get in touch with our support team</p>
+                        </div>
+                    </div>
+                    <div class="contact-section">
+                        <div class="contact-card">
+                            <i class="fas fa-envelope"></i>
+                            <h3>Email</h3>
+                            <p>aslmasaqib.pk@gmail.com</p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fas fa-phone"></i>
+                            <h3>Phone</h3>
+                            <p>+92 304 2975760</p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h3>Address</h3>
+                            <p>Multan, Pakistan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Privacy Content -->
+            <div id="privacyContent" style="display: none;">
+                <div class="page-content">
+                    <div class="page-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h2>Privacy Policy</h2>
+                            <p>Your privacy is our priority</p>
+                        </div>
+                    </div>
+                    <div class="privacy-section">
+                        <h3>Data Storage</h3>
+                        <p>All your data is stored locally on your device using browser localStorage. We do not collect, store, or transmit any of your personal information or financial data to external servers.</p>
+                        
+                        <h3>Data Security</h3>
+                        <p>Your expense data remains on your device and is never shared with third parties. Each user account has isolated data storage, ensuring complete privacy.</p>
+                        
+                        <h3>No Tracking</h3>
+                        <p>We do not use cookies, analytics, or any tracking mechanisms. Your usage of this application is completely private.</p>
+                        
+                        <h3>Data Control</h3>
+                        <p>You have full control over your data. You can delete your account and all associated data at any time by clearing your browser's localStorage.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div class="modal" id="expenseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Expense</h3>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label for="expenseTitle">Title</label>
+                    <input type="text" id="expenseTitle" placeholder="e.g., Ultrasound" required>
+                    <small>For Medical Check up</small>
+                </div>
+                <div class="form-group">
+                    <label for="expenseCategory">Category</label>
+                    <select id="expenseCategory" required>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="expenseAmount">Amount</label>
+                    <input type="number" id="expenseAmount" step="0.01" placeholder="0.00" required>
+                </div>
+                <div class="form-group">
+                    <label for="expenseDate">Date</label>
+                    <input type="date" id="expenseDate" required>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-check"></i>
+                    Add Expense
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
